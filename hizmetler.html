@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Yapay zeka eğitimi, danışmanlık ve altyapı kurulum hizmetlerimizi keşfedin. İşletmenize özel AI çözümleri.">
+    <meta name="keywords" content="AI eğitim, yapay zeka danışmanlık, AI altyapı, KOBİ AI çözümleri">
+
+    <title>Hizmetlerimiz | AI Eğitim & Danışmanlık</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+
+    <style>
+        .service-hero {
+            padding: 120px 0 60px;
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+        }
+
+        .service-hero h1 {
+            color: white;
+            font-size: var(--text-5xl);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .service-hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: var(--text-xl);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .service-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-3xl);
+            align-items: center;
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .service-detail:nth-child(even) {
+            direction: rtl;
+        }
+
+        .service-detail:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .service-detail-content h3 {
+            font-size: var(--text-3xl);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .service-detail-list {
+            list-style: none;
+            margin-top: var(--spacing-lg);
+        }
+
+        .service-detail-list li {
+            padding: var(--spacing-sm) 0;
+            padding-left: var(--spacing-xl);
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .service-detail-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: var(--text-lg);
+        }
+
+        .service-detail-visual {
+            background: var(--gradient-primary);
+            border-radius: var(--radius-xl);
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .pricing-card {
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            text-align: center;
+            transition: all var(--transition-base);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary-color);
+            background: var(--bg-card);
+            position: relative;
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-primary);
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 600;
+        }
+
+        .pricing-price {
+            font-size: var(--text-4xl);
+            font-weight: 800;
+            color: var(--primary-color);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: var(--spacing-xl) 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: var(--spacing-sm) 0;
+            color: var(--text-secondary);
+        }
+
+        @media screen and (max-width: 768px) {
+            .service-detail {
+                grid-template-columns: 1fr;
+            }
+
+            .service-detail:nth-child(even) {
+                direction: ltr;
+            }
+
+            .service-detail-visual {
+                order: -1;
+            }
+
+            .service-hero h1 {
+                font-size: var(--text-3xl);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span>AI</span> Eğitim
+            </a>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="hizmetler.html" class="active">Hizmetler</a></li>
+                <li><a href="hakkimda.html">Hakkımda</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+                <li><a href="randevu.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Randevu Al</a></li>
+                <li>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                </li>
+            </ul>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menüyü aç/kapat">
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="service-hero">
+        <div class="container">
+            <h1>Hizmetlerimiz</h1>
+            <p>
+                İşletmenizi yapay zeka çağına hazırlayan kapsamlı eğitim ve danışmanlık hizmetleri.
+                Sektörünüze ve ihtiyaçlarınıza özel çözümler sunuyoruz.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Detail -->
+    <section class="section">
+        <div class="section-container">
+            <!-- AI Eğitimleri -->
+            <div class="service-detail" id="egitim">
+                <div class="service-detail-content">
+                    <h3>🎓 Yapay Zeka Eğitimleri</h3>
+                    <p>
+                        Temel seviyeden ileri seviyeye, ekibinizin yapay zeka konusunda yetkinlik kazanması
+                        için özel tasarlanmış eğitim programları. Teorik bilginin yanı sıra pratik uygulamalara
+                        odaklanıyoruz.
+                    </p>
+                    <ul class="service-detail-list">
+                        <li>Yapay Zeka Temelleri ve Kavramlar</li>
+                        <li>ChatGPT ve Dil Modelleri Kullanımı</li>
+                        <li>AI ile İçerik Üretimi ve Pazarlama</li>
+                        <li>Görsel AI Araçları (Midjourney, DALL-E)</li>
+                        <li>AI ile Veri Analizi ve Raporlama</li>
+                        <li>Sektöre Özel AI Uygulamaları</li>
+                        <li>Uygulamalı Workshop ve Projeler</li>
+                    </ul>
+                </div>
+                <div class="service-detail-visual">📚</div>
+            </div>
+
+            <!-- Danışmanlık -->
+            <div class="service-detail" id="danismanlik">
+                <div class="service-detail-content">
+                    <h3>💼 Stratejik AI Danışmanlık</h3>
+                    <p>
+                        İşletmenizin iş süreçlerini detaylı analiz ediyor, yapay zekanın en fazla değer
+                        katabileceği alanları belirliyoruz. Size özel bir AI stratejisi oluşturuyoruz.
+                    </p>
+                    <ul class="service-detail-list">
+                        <li>İş Süreçleri Analizi ve Değerlendirme</li>
+                        <li>AI Potansiyel Analizi ve Fırsat Tespiti</li>
+                        <li>Özelleştirilmiş AI Yol Haritası</li>
+                        <li>ROI Hesaplama ve Bütçe Planlaması</li>
+                        <li>Teknoloji ve Araç Seçimi</li>
+                        <li>Değişim Yönetimi ve Adaptasyon Stratejisi</li>
+                        <li>Düzenli Performans Takibi</li>
+                    </ul>
+                </div>
+                <div class="service-detail-visual">🎯</div>
+            </div>
+
+            <!-- Altyapı Kurulumu -->
+            <div class="service-detail" id="altyapi">
+                <div class="service-detail-content">
+                    <h3>⚙️ AI Altyapı Kurulumu</h3>
+                    <p>
+                        Yapay zeka araçlarını kullanabilmeniz için gerekli teknik altyapıyı kuruyor,
+                        sistemlerinizi entegre ediyor ve optimize ediyoruz.
+                    </p>
+                    <ul class="service-detail-list">
+                        <li>AI Platform ve Araç Kurulumu</li>
+                        <li>API Entegrasyonları</li>
+                        <li>Veri Yönetimi ve Depolama Çözümleri</li>
+                        <li>Güvenlik ve Gizlilik Yapılandırması</li>
+                        <li>Otomatizasyon Sistemleri</li>
+                        <li>Performans İzleme ve Raporlama</li>
+                        <li>Teknik Destek ve Bakım</li>
+                    </ul>
+                </div>
+                <div class="service-detail-visual">🔧</div>
+            </div>
+
+            <!-- Özelleştirilmiş Çözümler -->
+            <div class="service-detail">
+                <div class="service-detail-content">
+                    <h3>🚀 Özelleştirilmiş AI Çözümleri</h3>
+                    <p>
+                        Standart çözümlerin ötesinde, işletmenizin benzersiz ihtiyaçlarına özel
+                        AI uygulamaları ve sistemler geliştiriyoruz.
+                    </p>
+                    <ul class="service-detail-list">
+                        <li>Özel Chatbot ve Asistan Geliştirme</li>
+                        <li>Doküman İşleme Otomasyonu</li>
+                        <li>Özel Veri Analiz Sistemleri</li>
+                        <li>AI Destekli Müşteri Hizmetleri</li>
+                        <li>İçerik Üretim Otomasyonu</li>
+                        <li>Tahminleme ve Forecasting Sistemleri</li>
+                        <li>Sektöre Özel Özelleştirilmiş Çözümler</li>
+                    </ul>
+                </div>
+                <div class="service-detail-visual">💡</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="section-container">
+            <div class="section-header">
+                <p class="section-subtitle">Fiyatlandırma</p>
+                <h2 class="section-title">Size Uygun Paketi Seçin</h2>
+                <p class="section-description">
+                    İşletmenizin büyüklüğüne ve ihtiyaçlarına göre esnek paket seçenekleri.
+                </p>
+            </div>
+
+            <div class="card-grid">
+                <div class="pricing-card">
+                    <h3>Başlangıç</h3>
+                    <div class="pricing-price">₺4.999</div>
+                    <p style="color: var(--text-tertiary); margin-bottom: var(--spacing-lg);">/ tek seferlik</p>
+                    <ul class="pricing-features">
+                        <li>✓ 8 saat temel AI eğitimi</li>
+                        <li>✓ 5 kişiye kadar katılım</li>
+                        <li>✓ Temel AI araçları tanıtımı</li>
+                        <li>✓ Eğitim materyalleri</li>
+                        <li>✓ 1 ay e-posta desteği</li>
+                    </ul>
+                    <a href="randevu.html" class="btn btn-outline" style="width: 100%;">Başvur</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">En Popüler</div>
+                    <h3>Profesyonel</h3>
+                    <div class="pricing-price">₺12.999</div>
+                    <p style="color: var(--text-tertiary); margin-bottom: var(--spacing-lg);">/ paket</p>
+                    <ul class="pricing-features">
+                        <li>✓ 24 saat kapsamlı eğitim</li>
+                        <li>✓ 15 kişiye kadar katılım</li>
+                        <li>✓ İş süreçleri analizi</li>
+                        <li>✓ Özelleştirilmiş AI stratejisi</li>
+                        <li>✓ Pratik uygulamalar</li>
+                        <li>✓ 3 ay öncelikli destek</li>
+                    </ul>
+                    <a href="randevu.html" class="btn btn-primary" style="width: 100%;">Başvur</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Kurumsal</h3>
+                    <div class="pricing-price">Özel</div>
+                    <p style="color: var(--text-tertiary); margin-bottom: var(--spacing-lg);">/ ihtiyaca göre</p>
+                    <ul class="pricing-features">
+                        <li>✓ Sınırsız eğitim saati</li>
+                        <li>✓ Sınırsız katılımcı</li>
+                        <li>✓ Tam danışmanlık hizmeti</li>
+                        <li>✓ Altyapı kurulumu</li>
+                        <li>✓ Özel çözüm geliştirme</li>
+                        <li>✓ 7/24 premium destek</li>
+                    </ul>
+                    <a href="iletisim.html" class="btn btn-outline" style="width: 100%;">İletişime Geç</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="section-container" style="text-align: center;">
+            <h2 class="section-title">Hangi Hizmet Size Uygun?</h2>
+            <p class="section-description" style="margin-bottom: var(--spacing-2xl);">
+                Ücretsiz danışmanlık görüşmesinde işletmenizin ihtiyaçlarını değerlendirelim
+                ve size en uygun çözümü birlikte belirleyelim.
+            </p>
+            <a href="randevu.html" class="btn btn-primary">
+                Ücretsiz Danışmanlık Al
+                <span>→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Eğitim & Danışmanlık</h3>
+                    <p style="color: var(--text-secondary);">
+                        KOBİ'leri yapay zeka çağına hazırlayan profesyonel eğitim ve danışmanlık hizmetleri.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Hızlı Bağlantılar</h3>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="hizmetler.html">Hizmetler</a></li>
+                        <li><a href="hakkimda.html">Hakkımda</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Hizmetlerimiz</h3>
+                    <ul>
+                        <li><a href="hizmetler.html#egitim">AI Eğitimleri</a></li>
+                        <li><a href="hizmetler.html#danismanlik">Danışmanlık</a></li>
+                        <li><a href="hizmetler.html#altyapi">Altyapı Kurulumu</a></li>
+                        <li><a href="randevu.html">Randevu Al</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>İletişim</h3>
+                    <ul>
+                        <li>📧 info@aiegitim.com</li>
+                        <li>📱 +90 (555) 123 45 67</li>
+                        <li>📍 İstanbul, Türkiye</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Eğitim & Danışmanlık. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/theme.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

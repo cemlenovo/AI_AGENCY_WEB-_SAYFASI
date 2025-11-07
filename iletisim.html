@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Yapay zeka eğitimi ve danışmanlık hizmetleri için bizimle iletişime geçin.">
+    <meta name="keywords" content="AI iletişim, yapay zeka danışmanlık iletişim">
+
+    <title>İletişim | AI Eğitim & Danışmanlık</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+
+    <style>
+        .contact-hero {
+            padding: 120px 0 60px;
+            background: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .contact-hero h1 {
+            font-size: var(--text-5xl);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-3xl);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-3xl) var(--spacing-xl);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+        }
+
+        .contact-info-card {
+            background: var(--bg-card);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: var(--spacing-lg);
+            transition: all var(--transition-base);
+        }
+
+        .contact-info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .contact-info-icon {
+            font-size: var(--text-3xl);
+            flex-shrink: 0;
+        }
+
+        .contact-info-content h3 {
+            font-size: var(--text-lg);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .contact-info-content p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .form-label .required {
+            color: #ef4444;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: var(--spacing-md);
+            font-family: var(--font-primary);
+            font-size: var(--text-base);
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: var(--bg-primary);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-xl);
+            font-family: var(--font-primary);
+            font-size: var(--text-base);
+            font-weight: 600;
+            color: white;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-tertiary);
+            margin-top: var(--spacing-3xl);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-xl);
+            transition: all var(--transition-fast);
+        }
+
+        .social-link:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-4px);
+        }
+
+        .form-message {
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-lg);
+            display: none;
+        }
+
+        .form-message.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            display: block;
+        }
+
+        .form-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            display: block;
+        }
+
+        @media screen and (max-width: 968px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-hero h1 {
+                font-size: var(--text-3xl);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span>AI</span> Eğitim
+            </a>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="hizmetler.html">Hizmetler</a></li>
+                <li><a href="hakkimda.html">Hakkımda</a></li>
+                <li><a href="iletisim.html" class="active">İletişim</a></li>
+                <li><a href="randevu.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Randevu Al</a></li>
+                <li>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                </li>
+            </ul>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menüyü aç/kapat">
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1>İletişime Geçin</h1>
+            <p style="font-size: var(--text-xl); color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                Sorularınız için bize ulaşın. En kısa sürede size geri dönüş yapacağız.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="contact-container">
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <div>
+                    <h2 style="margin-bottom: var(--spacing-lg);">İletişim Bilgileri</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-xl);">
+                        Size en uygun iletişim kanalını seçerek bize ulaşabilirsiniz.
+                    </p>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-info-icon">📧</div>
+                    <div class="contact-info-content">
+                        <h3>E-posta</h3>
+                        <p>info@aiegitim.com</p>
+                        <p>destek@aiegitim.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-info-icon">📱</div>
+                    <div class="contact-info-content">
+                        <h3>Telefon</h3>
+                        <p>+90 (555) 123 45 67</p>
+                        <p>Hafta içi: 09:00 - 18:00</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-info-icon">📍</div>
+                    <div class="contact-info-content">
+                        <h3>Adres</h3>
+                        <p>Maslak Mahallesi</p>
+                        <p>Sarıyer, İstanbul, Türkiye</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-info-icon">⏰</div>
+                    <div class="contact-info-content">
+                        <h3>Çalışma Saatleri</h3>
+                        <p>Pazartesi - Cuma: 09:00 - 18:00</p>
+                        <p>Cumartesi: 10:00 - 14:00</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="margin-bottom: var(--spacing-lg);">Sosyal Medya</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+                        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                        <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                        <a href="#" class="social-link" aria-label="YouTube">📹</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div>
+                <form class="contact-form" id="contactForm" data-form-type="contact">
+                    <h2 style="margin-bottom: var(--spacing-lg);">Mesaj Gönderin</h2>
+
+                    <div id="formMessage" class="form-message"></div>
+
+                    <div class="form-group">
+                        <label for="name" class="form-label">
+                            Ad Soyad <span class="required">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            class="form-input"
+                            placeholder="Adınız ve soyadınız"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            E-posta <span class="required">*</span>
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-input"
+                            placeholder="ornek@email.com"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="form-label">
+                            Telefon
+                        </label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            class="form-input"
+                            placeholder="+90 (555) 123 45 67"
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject" class="form-label">
+                            Konu <span class="required">*</span>
+                        </label>
+                        <select id="subject" name="subject" class="form-select" required>
+                            <option value="">Konu seçin</option>
+                            <option value="egitim">Eğitim Talebi</option>
+                            <option value="danismanlik">Danışmanlık Hizmeti</option>
+                            <option value="altyapi">Altyapı Kurulumu</option>
+                            <option value="fiyat">Fiyat Bilgisi</option>
+                            <option value="diger">Diğer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">
+                            Mesajınız <span class="required">*</span>
+                        </label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            class="form-textarea"
+                            placeholder="Mesajınızı buraya yazın..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="form-submit">
+                        Mesajı Gönder
+                    </button>
+
+                    <p style="font-size: var(--text-sm); color: var(--text-tertiary); margin-top: var(--spacing-md); text-align: center;">
+                        Formun gönderilmesi ile <a href="#" style="color: var(--primary-color);">Gizlilik Politikası</a>'nı kabul etmiş olursunuz.
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Map Placeholder -->
+        <div class="section-container" style="margin-top: var(--spacing-3xl);">
+            <div class="map-container">
+                <div style="text-align: center;">
+                    <p style="font-size: var(--text-xl); margin-bottom: var(--spacing-sm);">🗺️</p>
+                    <p>Harita entegrasyonu için hazır</p>
+                    <p style="font-size: var(--text-sm);">(Google Maps / OpenStreetMap)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Eğitim & Danışmanlık</h3>
+                    <p style="color: var(--text-secondary);">
+                        KOBİ'leri yapay zeka çağına hazırlayan profesyonel eğitim ve danışmanlık hizmetleri.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Hızlı Bağlantılar</h3>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="hizmetler.html">Hizmetler</a></li>
+                        <li><a href="hakkimda.html">Hakkımda</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Hizmetlerimiz</h3>
+                    <ul>
+                        <li><a href="hizmetler.html#egitim">AI Eğitimleri</a></li>
+                        <li><a href="hizmetler.html#danismanlik">Danışmanlık</a></li>
+                        <li><a href="hizmetler.html#altyapi">Altyapı Kurulumu</a></li>
+                        <li><a href="randevu.html">Randevu Al</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>İletişim</h3>
+                    <ul>
+                        <li>📧 info@aiegitim.com</li>
+                        <li>📱 +90 (555) 123 45 67</li>
+                        <li>📍 İstanbul, Türkiye</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Eğitim & Danışmanlık. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/theme.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

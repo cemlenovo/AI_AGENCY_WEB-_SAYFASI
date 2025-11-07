@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Yapay zeka eğitmeni ve danışmanı. KOBİ'lere AI adaptasyonu konusunda uzman destek.">
+    <meta name="keywords" content="AI eğitmen, yapay zeka danışmanı, AI uzmanı">
+
+    <title>Hakkımda | AI Eğitim & Danışmanlık</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+
+    <style>
+        .about-hero {
+            padding: 120px 0 60px;
+            background: var(--bg-secondary);
+        }
+
+        .about-hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-xl);
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: var(--spacing-3xl);
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 100%;
+            max-width: 350px;
+            aspect-ratio: 1;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-2xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .about-intro h1 {
+            font-size: var(--text-4xl);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .about-intro .subtitle {
+            font-size: var(--text-xl);
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-xl);
+            margin: var(--spacing-3xl) 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: var(--spacing-xl);
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: var(--text-5xl);
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-label {
+            font-size: var(--text-lg);
+            color: var(--text-secondary);
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .expertise-item {
+            display: flex;
+            gap: var(--spacing-md);
+            padding: var(--spacing-lg);
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            transition: all var(--transition-base);
+        }
+
+        .expertise-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .expertise-icon {
+            font-size: var(--text-3xl);
+            flex-shrink: 0;
+        }
+
+        .expertise-content h4 {
+            font-size: var(--text-lg);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .expertise-content p {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+            margin: 0;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: var(--spacing-3xl);
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gradient-primary);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: var(--spacing-2xl);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -39px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--primary-color);
+            border: 3px solid var(--bg-primary);
+            border-radius: 50%;
+        }
+
+        .timeline-date {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .timeline-title {
+            font-size: var(--text-xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .timeline-description {
+            color: var(--text-secondary);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-xl);
+        }
+
+        .value-card {
+            text-align: center;
+            padding: var(--spacing-2xl);
+        }
+
+        .value-icon {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        @media screen and (max-width: 768px) {
+            .about-hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .profile-image {
+                margin: 0 auto;
+                max-width: 250px;
+            }
+
+            .about-intro h1 {
+                font-size: var(--text-3xl);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                padding-left: var(--spacing-xl);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span>AI</span> Eğitim
+            </a>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="hizmetler.html">Hizmetler</a></li>
+                <li><a href="hakkimda.html" class="active">Hakkımda</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+                <li><a href="randevu.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Randevu Al</a></li>
+                <li>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                </li>
+            </ul>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menüyü aç/kapat">
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <div class="profile-image">
+                👨‍💼
+            </div>
+            <div class="about-intro">
+                <p class="subtitle">AI Eğitmen & Danışman</p>
+                <h1>Merhaba, Ben [İsminiz]</h1>
+                <p style="font-size: var(--text-lg); color: var(--text-secondary); line-height: 1.8;">
+                    10 yılı aşkın teknoloji sektörü deneyimim ve 5 yıldır yapay zeka alanında uzmanlaşmamla,
+                    KOBİ'lerin dijital dönüşüm yolculuklarında rehberlik ediyorum. Yapay zeka teknolojilerinin
+                    sadece büyük şirketler için değil, her ölçekteki işletme için erişilebilir ve uygulanabilir
+                    olduğuna inanıyorum.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section">
+        <div class="section-container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Eğitim Verilen Şirket</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2000+</div>
+                    <div class="stat-label">Eğitim Saati</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Mutlu Katılımcı</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">%95</div>
+                    <div class="stat-label">Müşteri Memnuniyeti</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="section-container">
+            <div class="section-header">
+                <p class="section-subtitle">Uzmanlık Alanları</p>
+                <h2 class="section-title">Sizlere Neler Sunabilirim?</h2>
+            </div>
+
+            <div class="expertise-grid">
+                <div class="expertise-item">
+                    <div class="expertise-icon">🎓</div>
+                    <div class="expertise-content">
+                        <h4>AI Eğitimi</h4>
+                        <p>ChatGPT, Midjourney, DALL-E gibi AI araçlarının profesyonel kullanımı</p>
+                    </div>
+                </div>
+
+                <div class="expertise-item">
+                    <div class="expertise-icon">💼</div>
+                    <div class="expertise-content">
+                        <h4>İş Süreçleri Danışmanlığı</h4>
+                        <p>AI entegrasyonu için iş süreçleri analizi ve optimizasyon</p>
+                    </div>
+                </div>
+
+                <div class="expertise-item">
+                    <div class="expertise-icon">📊</div>
+                    <div class="expertise-content">
+                        <h4>Veri Analizi</h4>
+                        <p>AI destekli veri analizi ve raporlama sistemleri</p>
+                    </div>
+                </div>
+
+                <div class="expertise-item">
+                    <div class="expertise-icon">🤖</div>
+                    <div class="expertise-content">
+                        <h4>Otomasyon</h4>
+                        <p>İş süreçlerinde AI ile otomasyon çözümleri</p>
+                    </div>
+                </div>
+
+                <div class="expertise-item">
+                    <div class="expertise-icon">✍️</div>
+                    <div class="expertise-content">
+                        <h4>İçerik Üretimi</h4>
+                        <p>AI ile metin, görsel ve video içerik üretimi</p>
+                    </div>
+                </div>
+
+                <div class="expertise-item">
+                    <div class="expertise-icon">🎨</div>
+                    <div class="expertise-content">
+                        <h4>Dijital Pazarlama</h4>
+                        <p>AI destekli pazarlama stratejileri ve kampanya yönetimi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="section">
+        <div class="section-container">
+            <div class="section-header">
+                <p class="section-subtitle">Deneyim</p>
+                <h2 class="section-title">Profesyonel Yolculuğum</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2020 - Günümüz</div>
+                    <h3 class="timeline-title">AI Eğitmen & Danışman</h3>
+                    <p class="timeline-description">
+                        Bağımsız danışman olarak KOBİ'lere yapay zeka eğitimi ve danışmanlık hizmeti veriyorum.
+                        ChatGPT, Midjourney ve diğer AI araçlarının iş süreçlerine entegrasyonu konusunda
+                        150'den fazla şirkete rehberlik ettim.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2018 - 2020</div>
+                    <h3 class="timeline-title">Dijital Dönüşüm Uzmanı</h3>
+                    <p class="timeline-description">
+                        Büyük ölçekli bir danışmanlık firmasında dijital dönüşüm projelerinde görev aldım.
+                        İşletmelerin teknoloji adaptasyonu süreçlerini yönettim ve dijital stratejiler geliştirdim.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2015 - 2018</div>
+                    <h3 class="timeline-title">Proje Yöneticisi</h3>
+                    <p class="timeline-description">
+                        Yazılım geliştirme ve teknoloji projelerinde proje yöneticisi olarak çalıştım.
+                        Çeşitli sektörlerden müşterilere teknoloji çözümleri sundum.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2012 - 2015</div>
+                    <h3 class="timeline-title">Yazılım Geliştirici</h3>
+                    <p class="timeline-description">
+                        Web ve mobil uygulama geliştirme projelerinde yazılım geliştirici olarak kariyerime
+                        başladım. Teknik altyapı ve kodlama konularında deneyim kazandım.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="section-container">
+            <div class="section-header">
+                <p class="section-subtitle">Değerlerim</p>
+                <h2 class="section-title">Nasıl Çalışıyorum?</h2>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3>Sonuç Odaklı</h3>
+                    <p style="color: var(--text-secondary);">
+                        Teoriden ziyade, işinize somut değer katacak pratik çözümlere odaklanırım.
+                        Ölçülebilir sonuçlar hedeflerim.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>İşbirlikçi</h3>
+                    <p style="color: var(--text-secondary);">
+                        Sizinle omuz omuza çalışırım. Ekibinizin bir parçası olarak değer üretirim
+                        ve bilgi transferi sağlarım.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">📚</div>
+                    <h3>Sürekli Öğrenen</h3>
+                    <p style="color: var(--text-secondary);">
+                        AI alanındaki gelişmeleri yakından takip ederim. Size her zaman en güncel
+                        ve etkili çözümleri sunarım.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3>Yalın ve Anlaşılır</h3>
+                    <p style="color: var(--text-secondary);">
+                        Karmaşık teknik konuları basit ve anlaşılır şekilde anlatırım.
+                        Herkesin anlayabileceği bir dil kullanırım.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="section-container" style="text-align: center;">
+            <h2 class="section-title">Birlikte Çalışalım</h2>
+            <p class="section-description" style="margin-bottom: var(--spacing-2xl);">
+                İşletmenizin AI yolculuğunda size rehberlik etmekten mutluluk duyarım.
+                Hemen iletişime geçin, size nasıl yardımcı olabileceğimi konuşalım.
+            </p>
+            <div class="flex-center" style="gap: var(--spacing-lg); flex-wrap: wrap;">
+                <a href="randevu.html" class="btn btn-primary">
+                    Randevu Al
+                    <span>→</span>
+                </a>
+                <a href="iletisim.html" class="btn btn-secondary">
+                    İletişime Geç
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Eğitim & Danışmanlık</h3>
+                    <p style="color: var(--text-secondary);">
+                        KOBİ'leri yapay zeka çağına hazırlayan profesyonel eğitim ve danışmanlık hizmetleri.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Hızlı Bağlantılar</h3>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="hizmetler.html">Hizmetler</a></li>
+                        <li><a href="hakkimda.html">Hakkımda</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Hizmetlerimiz</h3>
+                    <ul>
+                        <li><a href="hizmetler.html#egitim">AI Eğitimleri</a></li>
+                        <li><a href="hizmetler.html#danismanlik">Danışmanlık</a></li>
+                        <li><a href="hizmetler.html#altyapi">Altyapı Kurulumu</a></li>
+                        <li><a href="randevu.html">Randevu Al</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>İletişim</h3>
+                    <ul>
+                        <li>📧 info@aiegitim.com</li>
+                        <li>📱 +90 (555) 123 45 67</li>
+                        <li>📍 İstanbul, Türkiye</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Eğitim & Danışmanlık. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/theme.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Yapay zeka eğitimi ve danışmanlık için ücretsiz randevu alın.">
+    <meta name="keywords" content="AI randevu, yapay zeka danışmanlık randevu">
+
+    <title>Randevu Al | AI Eğitim & Danışmanlık</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+
+    <style>
+        .appointment-hero {
+            padding: 120px 0 60px;
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+        }
+
+        .appointment-hero h1 {
+            color: white;
+            font-size: var(--text-5xl);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .appointment-hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: var(--text-xl);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .appointment-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-3xl);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-3xl) var(--spacing-xl);
+        }
+
+        .appointment-form {
+            background: var(--bg-card);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-2xl);
+            position: relative;
+        }
+
+        .form-progress::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 0;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+            position: relative;
+            z-index: 1;
+            background: var(--bg-card);
+            padding: 0 var(--spacing-sm);
+        }
+
+        .progress-step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--text-tertiary);
+            transition: all var(--transition-base);
+        }
+
+        .progress-step.active .progress-step-number {
+            background: var(--gradient-primary);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .progress-step.completed .progress-step-number {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        .progress-step-label {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+            font-weight: 600;
+        }
+
+        .progress-step.active .progress-step-label {
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .form-label .required {
+            color: #ef4444;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: var(--spacing-md);
+            font-family: var(--font-primary);
+            font-size: var(--text-base);
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: var(--bg-primary);
+        }
+
+        .service-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .service-option {
+            padding: var(--spacing-lg);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .service-option:hover {
+            border-color: var(--primary-color);
+            background: var(--bg-secondary);
+        }
+
+        .service-option input[type="radio"] {
+            display: none;
+        }
+
+        .service-option input[type="radio"]:checked + .service-option-content {
+            border-color: var(--primary-color);
+        }
+
+        .service-option:has(input[type="radio"]:checked) {
+            border-color: var(--primary-color);
+            background: var(--bg-secondary);
+        }
+
+        .service-option-title {
+            font-size: var(--text-lg);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .service-option-description {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .date-time-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: space-between;
+            margin-top: var(--spacing-xl);
+        }
+
+        .btn-back,
+        .btn-next,
+        .btn-submit {
+            flex: 1;
+            padding: var(--spacing-md) var(--spacing-xl);
+            font-family: var(--font-primary);
+            font-size: var(--text-base);
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-back {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .btn-back:hover {
+            background: var(--bg-secondary);
+        }
+
+        .btn-next,
+        .btn-submit {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-next:hover,
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .appointment-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .info-card h3 {
+            font-size: var(--text-xl);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .info-card ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .info-card li {
+            padding: var(--spacing-sm) 0;
+            padding-left: var(--spacing-xl);
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .info-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .form-message {
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-lg);
+            display: none;
+        }
+
+        .form-message.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            display: block;
+        }
+
+        .form-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            display: block;
+        }
+
+        @media screen and (max-width: 968px) {
+            .appointment-container {
+                grid-template-columns: 1fr;
+            }
+
+            .appointment-hero h1 {
+                font-size: var(--text-3xl);
+            }
+
+            .date-time-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span>AI</span> Eğitim
+            </a>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="hizmetler.html">Hizmetler</a></li>
+                <li><a href="hakkimda.html">Hakkımda</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+                <li><a href="randevu.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Randevu Al</a></li>
+                <li>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                </li>
+            </ul>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menüyü aç/kapat">
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="appointment-hero">
+        <div class="container">
+            <h1>Ücretsiz Danışmanlık Randevusu</h1>
+            <p>
+                Sizin için en uygun tarih ve saatte online görüşme ayarlayalım.
+                İşletmenizin AI ihtiyaçlarını birlikte değerlendirelim.
+            </p>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="section">
+        <div class="appointment-container">
+            <!-- Appointment Form -->
+            <div>
+                <form class="appointment-form" id="appointmentForm" data-form-type="appointment">
+                    <div id="formMessage" class="form-message"></div>
+
+                    <!-- Progress Bar -->
+                    <div class="form-progress">
+                        <div class="progress-step active" data-step="1">
+                            <div class="progress-step-number">1</div>
+                            <div class="progress-step-label">Bilgileriniz</div>
+                        </div>
+                        <div class="progress-step" data-step="2">
+                            <div class="progress-step-number">2</div>
+                            <div class="progress-step-label">Hizmet</div>
+                        </div>
+                        <div class="progress-step" data-step="3">
+                            <div class="progress-step-number">3</div>
+                            <div class="progress-step-label">Tarih & Saat</div>
+                        </div>
+                        <div class="progress-step" data-step="4">
+                            <div class="progress-step-number">4</div>
+                            <div class="progress-step-label">Onay</div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Contact Info -->
+                    <div class="form-step active" data-step="1">
+                        <h3 style="margin-bottom: var(--spacing-lg);">İletişim Bilgileriniz</h3>
+
+                        <div class="form-group">
+                            <label for="fullName" class="form-label">
+                                Ad Soyad <span class="required">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                class="form-input"
+                                placeholder="Adınız ve soyadınız"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="company" class="form-label">
+                                Şirket Adı <span class="required">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="company"
+                                name="company"
+                                class="form-input"
+                                placeholder="Şirket adınız"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appointmentEmail" class="form-label">
+                                E-posta <span class="required">*</span>
+                            </label>
+                            <input
+                                type="email"
+                                id="appointmentEmail"
+                                name="email"
+                                class="form-input"
+                                placeholder="ornek@email.com"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appointmentPhone" class="form-label">
+                                Telefon <span class="required">*</span>
+                            </label>
+                            <input
+                                type="tel"
+                                id="appointmentPhone"
+                                name="phone"
+                                class="form-input"
+                                placeholder="+90 (555) 123 45 67"
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Service Selection -->
+                    <div class="form-step" data-step="2">
+                        <h3 style="margin-bottom: var(--spacing-lg);">Hangi Hizmet İlginizi Çekiyor?</h3>
+
+                        <div class="service-options">
+                            <label class="service-option">
+                                <input type="radio" name="service" value="egitim" required />
+                                <div class="service-option-content">
+                                    <div class="service-option-title">
+                                        🎓 AI Eğitimi
+                                    </div>
+                                    <p class="service-option-description">
+                                        Ekibiniz için kapsamlı yapay zeka eğitim programı
+                                    </p>
+                                </div>
+                            </label>
+
+                            <label class="service-option">
+                                <input type="radio" name="service" value="danismanlik" required />
+                                <div class="service-option-content">
+                                    <div class="service-option-title">
+                                        💼 Danışmanlık
+                                    </div>
+                                    <p class="service-option-description">
+                                        İş süreçleri analizi ve AI stratejisi danışmanlığı
+                                    </p>
+                                </div>
+                            </label>
+
+                            <label class="service-option">
+                                <input type="radio" name="service" value="altyapi" required />
+                                <div class="service-option-content">
+                                    <div class="service-option-title">
+                                        ⚙️ Altyapı Kurulumu
+                                    </div>
+                                    <p class="service-option-description">
+                                        AI araçları kurulumu ve sistem entegrasyonu
+                                    </p>
+                                </div>
+                            </label>
+
+                            <label class="service-option">
+                                <input type="radio" name="service" value="paket" required />
+                                <div class="service-option-content">
+                                    <div class="service-option-title">
+                                        📦 Paket Hizmet
+                                    </div>
+                                    <p class="service-option-description">
+                                        Eğitim, danışmanlık ve altyapı bir arada
+                                    </p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Date & Time -->
+                    <div class="form-step" data-step="3">
+                        <h3 style="margin-bottom: var(--spacing-lg);">Tarih ve Saat Seçin</h3>
+
+                        <div class="date-time-grid">
+                            <div class="form-group">
+                                <label for="appointmentDate" class="form-label">
+                                    Tarih <span class="required">*</span>
+                                </label>
+                                <input
+                                    type="date"
+                                    id="appointmentDate"
+                                    name="date"
+                                    class="form-input"
+                                    required
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="appointmentTime" class="form-label">
+                                    Saat <span class="required">*</span>
+                                </label>
+                                <select id="appointmentTime" name="time" class="form-select" required>
+                                    <option value="">Saat seçin</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes" class="form-label">
+                                Ek Notlar
+                            </label>
+                            <textarea
+                                id="notes"
+                                name="notes"
+                                class="form-textarea"
+                                placeholder="Görüşme ile ilgili eklemek istediğiniz notlar..."
+                                style="min-height: 100px;"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Confirmation -->
+                    <div class="form-step" data-step="4">
+                        <h3 style="margin-bottom: var(--spacing-lg);">Randevu Özeti</h3>
+
+                        <div style="background: var(--bg-secondary); padding: var(--spacing-xl); border-radius: var(--radius-lg); margin-bottom: var(--spacing-lg);">
+                            <div id="summaryContent" style="line-height: 2;">
+                                <!-- Summary will be filled by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer;">
+                                <input type="checkbox" name="privacy" required />
+                                <span style="font-size: var(--text-sm);">
+                                    <a href="#" style="color: var(--primary-color);">Gizlilik Politikası</a>'nı
+                                    ve <a href="#" style="color: var(--primary-color);">Kullanım Koşulları</a>'nı
+                                    okudum, kabul ediyorum. <span class="required">*</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="form-buttons">
+                        <button type="button" class="btn-back" id="btnBack" style="display: none;">
+                            ← Geri
+                        </button>
+                        <button type="button" class="btn-next" id="btnNext">
+                            İleri →
+                        </button>
+                        <button type="submit" class="btn-submit" id="btnSubmit" style="display: none;">
+                            Randevuyu Onayla
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Appointment Info -->
+            <div class="appointment-info">
+                <div class="info-card">
+                    <h3>📅 Randevu Detayları</h3>
+                    <ul>
+                        <li>Ücretsiz 30 dakikalık danışmanlık</li>
+                        <li>Online görüşme (Zoom/Teams)</li>
+                        <li>İhtiyaç analizi</li>
+                        <li>AI çözüm önerileri</li>
+                        <li>Fiyat bilgilendirmesi</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>✨ Ne Konuşacağız?</h3>
+                    <ul>
+                        <li>İşletmenizin mevcut durumu</li>
+                        <li>AI kullanım potansiyelleri</li>
+                        <li>Eğitim ihtiyaçları</li>
+                        <li>Bütçe ve zaman planlaması</li>
+                        <li>Öncelik belirleme</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>💡 Hazırlık İpuçları</h3>
+                    <ul>
+                        <li>İş süreçlerinizi gözden geçirin</li>
+                        <li>Sorunlu alanları belirleyin</li>
+                        <li>Hedeflerinizi netleştirin</li>
+                        <li>Bütçe aralığınızı düşünün</li>
+                        <li>Sorularınızı hazırlayın</li>
+                    </ul>
+                </div>
+
+                <div class="info-card" style="background: var(--gradient-primary); color: white; border: none;">
+                    <h3 style="color: white;">🎯 %100 Ücretsiz</h3>
+                    <p style="margin: 0; color: rgba(255,255,255,0.9);">
+                        Bu danışmanlık görüşmesi tamamen ücretsizdir.
+                        Hiçbir ödeme ve taahhüt gerektirmez.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Eğitim & Danışmanlık</h3>
+                    <p style="color: var(--text-secondary);">
+                        KOBİ'leri yapay zeka çağına hazırlayan profesyonel eğitim ve danışmanlık hizmetleri.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Hızlı Bağlantılar</h3>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="hizmetler.html">Hizmetler</a></li>
+                        <li><a href="hakkimda.html">Hakkımda</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Hizmetlerimiz</h3>
+                    <ul>
+                        <li><a href="hizmetler.html#egitim">AI Eğitimleri</a></li>
+                        <li><a href="hizmetler.html#danismanlik">Danışmanlık</a></li>
+                        <li><a href="hizmetler.html#altyapi">Altyapı Kurulumu</a></li>
+                        <li><a href="randevu.html">Randevu Al</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>İletişim</h3>
+                    <ul>
+                        <li>📧 info@aiegitim.com</li>
+                        <li>📱 +90 (555) 123 45 67</li>
+                        <li>📍 İstanbul, Türkiye</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Eğitim & Danışmanlık. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/theme.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Multi-step form functionality
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function showStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.progress-step').forEach(s => s.classList.remove('active', 'completed'));
+
+            // Show current step
+            document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+            document.querySelector(`.progress-step[data-step="${step}"]`).classList.add('active');
+
+            // Mark previous steps as completed
+            for (let i = 1; i < step; i++) {
+                document.querySelector(`.progress-step[data-step="${i}"]`).classList.add('completed');
+            }
+
+            // Update buttons
+            const btnBack = document.getElementById('btnBack');
+            const btnNext = document.getElementById('btnNext');
+            const btnSubmit = document.getElementById('btnSubmit');
+
+            btnBack.style.display = step > 1 ? 'block' : 'none';
+            btnNext.style.display = step < totalSteps ? 'block' : 'none';
+            btnSubmit.style.display = step === totalSteps ? 'block' : 'none';
+
+            // Update summary if on last step
+            if (step === totalSteps) {
+                updateSummary();
+            }
+        }
+
+        function updateSummary() {
+            const formData = new FormData(document.getElementById('appointmentForm'));
+            const serviceName = {
+                'egitim': '🎓 AI Eğitimi',
+                'danismanlik': '💼 Danışmanlık',
+                'altyapi': '⚙️ Altyapı Kurulumu',
+                'paket': '📦 Paket Hizmet'
+            };
+
+            const summary = `
+                <p><strong>Ad Soyad:</strong> ${formData.get('fullName')}</p>
+                <p><strong>Şirket:</strong> ${formData.get('company')}</p>
+                <p><strong>E-posta:</strong> ${formData.get('email')}</p>
+                <p><strong>Telefon:</strong> ${formData.get('phone')}</p>
+                <p><strong>Hizmet:</strong> ${serviceName[formData.get('service')] || '-'}</p>
+                <p><strong>Tarih:</strong> ${formData.get('date')}</p>
+                <p><strong>Saat:</strong> ${formData.get('time')}</p>
+                ${formData.get('notes') ? `<p><strong>Notlar:</strong> ${formData.get('notes')}</p>` : ''}
+            `;
+
+            document.getElementById('summaryContent').innerHTML = summary;
+        }
+
+        document.getElementById('btnNext').addEventListener('click', () => {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        });
+
+        document.getElementById('btnBack').addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        });
+
+        // Set minimum date to today
+        document.getElementById('appointmentDate').min = new Date().toISOString().split('T')[0];
+
+        // Initialize
+        showStep(1);
+    </script>
+</body>
+</html>
